@@ -1,0 +1,77 @@
+.dashboard-intro h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-intro p {
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.budget-text {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 1180px) {
+  .chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* With a full-width card, the donut and its legend sit side by side. */
+  .chart-grid .pie-layout {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .chart-grid .pie-box {
+    flex: none;
+    width: 220px;
+    margin: 0;
+  }
+
+  .chart-grid .pie-legend {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-intro h2 {
+    font-size: 21px;
+  }
+
+  .chart-grid .pie-layout {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .chart-grid .pie-box {
+    width: 100%;
+    margin: 0 auto;
+  }
+}

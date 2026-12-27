@@ -1,0 +1,153 @@
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.transactions {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.transactions th {
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.transactions td {
+  padding: 13px 22px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.transactions tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.transactions tbody tr:hover {
+  background: var(--surface-muted);
+}
+
+.transactions .align-right {
+  text-align: right;
+}
+
+.tx-title {
+  display: block;
+  font-weight: 600;
+}
+
+.tx-description {
+  display: block;
+  max-width: 340px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell-date {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cell-amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tx-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+/* ---------- Phones: each row becomes a card ---------- */
+
+@media (max-width: 680px) {
+  .transactions thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .transactions,
+  .transactions tbody {
+    display: block;
+  }
+
+  .transactions tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title amount"
+      "category date";
+    gap: 8px 12px;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .transactions.has-actions tr {
+    grid-template-areas:
+      "title amount"
+      "category date"
+      "actions actions";
+  }
+
+  .transactions tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .transactions td {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .cell-title {
+    grid-area: title;
+  }
+
+  .cell-amount {
+    grid-area: amount;
+  }
+
+  .cell-category {
+    grid-area: category;
+  }
+
+  .cell-date {
+    grid-area: date;
+    text-align: right;
+    font-size: 13px;
+  }
+
+  .cell-actions {
+    grid-area: actions;
+  }
+
+  .tx-description {
+    max-width: none;
+  }
+
+  .tx-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 4px;
+  }
+
+  .tx-actions .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
